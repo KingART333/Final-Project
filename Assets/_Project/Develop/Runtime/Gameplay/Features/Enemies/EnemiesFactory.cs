@@ -1,6 +1,7 @@
 ﻿using Assets._Project.Develop.Runtime.Configs.Gameplay.Entities;
 using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore;
 using Assets._Project.Develop.Runtime.Gameplay.Features.AI;
+using Assets._Project.Develop.Runtime.Gameplay.Features.Building;
 using Assets._Project.Develop.Runtime.Gameplay.Features.TeamsFeature;
 using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using Assets._Project.Develop.Runtime.Utilities.Reactive;
@@ -27,6 +28,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.Enemies
 
         public Entity Create(Vector3 position, EntityConfig config)
         {
+
             Entity entity;
 
             switch (config)
@@ -34,6 +36,12 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.Enemies
                 case GhostConfig ghostConfig:
                     entity = _entitiesFactory.CreateGhost(position, ghostConfig);
                     _brainsFactory.CreateGhostBrain(entity);
+                    break;
+
+                case EnemyConfig enemyConfig:
+                    entity = _entitiesFactory.CreateEnemy(position, enemyConfig);
+                    _brainsFactory.CreateEnemyBrain(entity);
+                    entity.CurrentTarget.Value = _container.Resolve<BuildingHolderService>().Building;
                     break;
 
                 default:

@@ -2,7 +2,7 @@
 
 namespace Assets._Project.Develop.Runtime.Configs.Gameplay.Entities
 {
-    [CreateAssetMenu(menuName = "Configs/Gameplay/Entities/BewGhostConfig", fileName = "GhostConfig")]
+    [CreateAssetMenu(menuName = "Configs/Gameplay/Entities/NewGhostConfig", fileName = "GhostConfig")]
 
     public class GhostConfig : EntityConfig
     {

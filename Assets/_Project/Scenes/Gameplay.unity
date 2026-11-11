@@ -151,6 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb15e89fdd904994783fee96790c4b96, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _testEnemyConfig: {fileID: 0}
 --- !u!4 &252479439
 Transform:
   m_ObjectHideFlags: 0

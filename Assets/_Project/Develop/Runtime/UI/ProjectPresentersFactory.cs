@@ -6,6 +6,7 @@ using Assets._Project.Develop.Runtime.UI.CommonViews;
 using Assets._Project.Develop.Runtime.UI.Core;
 using Assets._Project.Develop.Runtime.UI.Core.TestPopup;
 using Assets._Project.Develop.Runtime.UI.LevelsMenuPopup;
+using Assets._Project.Develop.Runtime.UI.Statistics;
 using Assets._Project.Develop.Runtime.UI.Wallet;
 using Assets._Project.Develop.Runtime.Utilities.ConfigsManagement;
 using Assets._Project.Develop.Runtime.Utilities.CoroutinesManagement;
@@ -26,6 +27,11 @@ namespace Assets._Project.Develop.Runtime.UI
         public CurrencyPresenter CreateCurrencyPresenter(IconTextView view, IReadOnlyVariable<int> currency, CurrencyTypes currencyType)
         {
             return new CurrencyPresenter(currency, currencyType, _container.Resolve<ConfigsProviderService>().GetConfig<CurrencyIconConfig>(), view);
+        }
+
+        public StatisticsPresenter CreateStatisticsPresenter(IconTextView view, IReadOnlyVariable<int> statistics)
+        {
+            return new StatisticsPresenter(statistics, view);
         }
 
         public WalletPresenter CreateWalletPresenter(IconTextListView view)

@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32dc31366876a7d40a03f796b260c49f, type: 3}
   m_Name: LevelConfig 4
   m_EditorClassIdentifier: 
+  _buildingHealth: 100
+  _goldReward: 100
+  _wavesRestTime: 10
   _stageConfigs:
-  - {fileID: 11400000, guid: f913bb66bc3b5af44a3dad9193ac9165, type: 2}
-  - {fileID: 11400000, guid: f913bb66bc3b5af44a3dad9193ac9165, type: 2}
-  - {fileID: 11400000, guid: f913bb66bc3b5af44a3dad9193ac9165, type: 2}
+  - {fileID: 11400000, guid: 9ff2562e5c2794f44bcf28528b55b65f, type: 2}
+  - {fileID: 11400000, guid: e61e2ffca0185b14593b5ce1d3830c33, type: 2}
+  - {fileID: 11400000, guid: c9e4585bf327f2b40b8b441db0e845ea, type: 2}

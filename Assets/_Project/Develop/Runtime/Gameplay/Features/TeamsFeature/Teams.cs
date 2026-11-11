@@ -2,7 +2,7 @@
 {
     public enum Teams
     {
-        MainHero,
+        Building,
         Enemies
     }
 }

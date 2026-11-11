@@ -9,8 +9,12 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.InputFeature
 {
     public interface IInputService
     {
-        bool IsEnabled {  get; set; }
+        bool IsEnabled { get; set; }
 
-        Vector3 Direction {  get; } 
+        Vector3 Direction { get; }
+
+        bool IsClickDown { get; }
+
+        Vector3 ClickWorldPosition { get; }
     }
 }

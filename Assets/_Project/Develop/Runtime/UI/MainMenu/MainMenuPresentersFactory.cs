@@ -1,4 +1,8 @@
 ﻿using Assets._Project.Develop.Runtime.Infrastructure.DI;
+using Assets._Project.Develop.Runtime.Meta.Features.Statistics;
+using Assets._Project.Develop.Runtime.Utilities.ConfigsManagement;
+using Assets._Project.Develop.Runtime.Utilities.CoroutinesManagement;
+using Assets._Project.Develop.Runtime.Utilities.SceneManagement;
 
 namespace Assets._Project.Develop.Runtime.UI.MainMenu
 {
@@ -13,7 +17,13 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenu
 
         public MainMenuScreenPresenter CreateMainMenuScreen(MainMenuScreenView view)
         {
-            return new MainMenuScreenPresenter(view, _container.Resolve<ProjectPresentersFactory>(), _container.Resolve<MainMenuPopupService>());
+            return new MainMenuScreenPresenter(
+                view,
+                _container.Resolve<ProjectPresentersFactory>(),
+                _container.Resolve<StatisticsService>(),
+                _container.Resolve<ConfigsProviderService>(),
+                _container.Resolve<SceneSwitcherService>(),
+                _container.Resolve<ICoroutinesPerformer>());
         }
     }
 }

@@ -7,6 +7,7 @@ using Assets._Project.Develop.Runtime.Utilities.DataManagement.DataProviders;
 using Assets._Project.Develop.Runtime.Utilities.SceneManagement;
 using System.Collections;
 using UnityEngine;
+using Assets._Project.Develop.Runtime.Meta.Features.Statistics;
 
 namespace Assets._Project.Develop.Runtime.Meta.Infrastructure
 {
@@ -15,6 +16,8 @@ namespace Assets._Project.Develop.Runtime.Meta.Infrastructure
         private DIContainer _container;
 
         private WalletService _walletService;
+
+        private StatisticsService _statisticsService;
 
         private PlayerDataProvider _playerDataProvider;
 
@@ -33,6 +36,8 @@ namespace Assets._Project.Develop.Runtime.Meta.Infrastructure
 
             _walletService = _container.Resolve<WalletService>();
 
+            _statisticsService = _container.Resolve<StatisticsService>();
+
             _playerDataProvider = _container.Resolve<PlayerDataProvider>();
 
             _coroutinesPerformer = _container.Resolve<ICoroutinesPerformer>();
@@ -47,13 +52,6 @@ namespace Assets._Project.Develop.Runtime.Meta.Infrastructure
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.F))
-            {
-                SceneSwitcherService sceneSwitcherService = _container.Resolve<SceneSwitcherService>();
-                ICoroutinesPerformer coroutinesPerformer = _container.Resolve<ICoroutinesPerformer>();
-                coroutinesPerformer.StartPerform(sceneSwitcherService.ProcessSwitchTo(Scenes.Gameplay, new GameplayInputArgs(2)));
-            }
-
             if (Input.GetKeyUp(KeyCode.Alpha1))
             {
                 _walletService.Add(CurrencyTypes.Gold, 10);
@@ -74,6 +72,7 @@ namespace Assets._Project.Develop.Runtime.Meta.Infrastructure
                 _coroutinesPerformer.StartPerform(_playerDataProvider.SaveAsync());
                 Debug.Log("Saving was called");
             }
+
         }
     }
 }

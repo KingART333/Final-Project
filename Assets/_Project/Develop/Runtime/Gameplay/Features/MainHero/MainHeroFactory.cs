@@ -41,7 +41,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.MainHero
 
             entity
                 .AddIsMainHero()
-                .AddTeam(new ReactiveVariable<Teams>(Teams.MainHero));
+                .AddTeam(new ReactiveVariable<Teams>(Teams.Building));
 
             entity.AddCurrentTarget();
             _brainsFactory.CreateMainHeroBrain(entity, new NearestDamageableTargetSelector(entity));

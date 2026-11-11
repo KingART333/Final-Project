@@ -77,6 +77,21 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.AI
         }
 
 
+        public StateMachineBrain CreateEnemyBrain(Entity entity)
+        {
+            MoveToTargetState moveToTargetState = new MoveToTargetState(entity);
+
+            AiStateMachine stateMachine = new AiStateMachine();
+
+            stateMachine.AddState(moveToTargetState);
+
+            StateMachineBrain brain = new StateMachineBrain(stateMachine);
+
+            _brainsContext.SetFor(entity, brain);
+
+            return brain;
+        }
+
 
         private AiStateMachine CreateRandomMovementStatMachine(Entity entity)
         {

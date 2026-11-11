@@ -1,5 +1,6 @@
 ﻿using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using Assets._Project.Develop.Runtime.Meta.Features.LevelsProgression;
+using Assets._Project.Develop.Runtime.Meta.Features.Statistics;
 using Assets._Project.Develop.Runtime.Meta.Features.Wallet;
 using Assets._Project.Develop.Runtime.UI;
 using Assets._Project.Develop.Runtime.UI.Core;
@@ -39,11 +40,15 @@ namespace Assets._Project.Develop.Runtime.Infrastructure.EntryPoint
             container.RegisterAsSingle(CreateTimerService);
             container.RegisterAsSingle<ISaveLoadService>(CreateSaveLoadService);
             container.RegisterAsSingle(CreateLevelsProgressionService).NonLazy();
+            container.RegisterAsSingle(CreateStatisticsService).NonLazy();
         }
+
+        private static StatisticsService CreateStatisticsService(DIContainer c) => new StatisticsService(c.Resolve<PlayerDataProvider>());
 
         private static TimerServiceFactory CreateTimerService(DIContainer c) => new TimerServiceFactory(c);
 
         private static LevelsProgressionService CreateLevelsProgressionService(DIContainer c) => new LevelsProgressionService(c.Resolve<PlayerDataProvider>());
+
         private static ViewsFactory CreateViewsFactory(DIContainer c) => new ViewsFactory(c.Resolve<ResourcesAssetsLoader>());
 
         private static ProjectPresentersFactory CreateProjectPresentersFactory(DIContainer c) => new ProjectPresentersFactory(c);

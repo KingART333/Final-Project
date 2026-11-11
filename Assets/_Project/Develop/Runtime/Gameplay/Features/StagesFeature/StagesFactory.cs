@@ -1,5 +1,6 @@
 ﻿using Assets._Project.Develop.Runtime.Configs.Gameplay.Stages;
 using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore;
+using Assets._Project.Develop.Runtime.Gameplay.Features.Building;
 using Assets._Project.Develop.Runtime.Gameplay.Features.Enemies;
 using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using System;
@@ -28,6 +29,13 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.StagesFeature
                         clearAllEnemiesStageConfig,
                         _container.Resolve<EnemiesFactory>(),
                         _container.Resolve<EntitiesLifeContext>());
+
+                case WaveStageConfig waveStageConfig:
+                    return new WaveStage(
+                        waveStageConfig,
+                        _container.Resolve<EnemiesFactory>(),
+                        _container.Resolve<EntitiesLifeContext>(),
+                        _container.Resolve<BuildingHolderService>());
 
                 default:
                     throw new ArgumentException($"Not supported {stageConfig.GetType()} type config");

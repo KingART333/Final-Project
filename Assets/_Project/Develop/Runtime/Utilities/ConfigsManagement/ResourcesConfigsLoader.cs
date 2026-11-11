@@ -2,6 +2,7 @@ using Assets._Project.Develop.Runtime.Configs.Gameplay.Entities;
 using Assets._Project.Develop.Runtime.Configs.Gameplay.Levels;
 using Assets._Project.Develop.Runtime.Configs.Meta.Wallet;
 using Assets._Project.Develop.Runtime.Utilities.AssetsManagement;
+using Assets._Project.Develop.Runtime.Configs.Gameplay;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -19,6 +20,9 @@ namespace Assets._Project.Develop.Runtime.Utilities.ConfigsManagement
             {typeof(CurrencyIconConfig), "Configs/Meta/Wallet/CurrencyIconConfig" },
             {typeof(LevelsListConfig), "Configs/Gameplay/Levels/LevelsListConfig" },
             {typeof(HeroConfig), "Configs/Gameplay/Entities/Characters/HeroConfig" },
+
+            { typeof(PlayerExplosionConfig), "Configs/Gameplay/PlayerExplosionConfig" },
+            { typeof(MineConfig), "Configs/Gameplay/MineConfig" },
         };
 
         public ResourcesConfigsLoader(ResourcesAssetsLoader resources)

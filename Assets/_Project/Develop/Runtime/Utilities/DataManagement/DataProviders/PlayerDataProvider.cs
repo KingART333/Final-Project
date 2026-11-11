@@ -21,7 +21,10 @@ namespace Assets._Project.Develop.Runtime.Utilities.DataManagement.DataProviders
             return new PlayerData()
             {
                 WalletData = InitWalletData(),
-                CompletedLevels = new()
+                CompletedLevels = new(),
+
+                Wins = 0,
+                Losses = 0
             };
         }
 

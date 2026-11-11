@@ -12,6 +12,10 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenu
 
         [field: SerializeField] public IconTextListView WalletView { get; private set; }
 
+        [field: SerializeField] public IconTextView WinsView { get; private set; }
+
+        [field: SerializeField] public IconTextView LossesView { get; private set; }
+
         [SerializeField] private Button _openLevelsMenuButton;
 
         private void OnEnable()
