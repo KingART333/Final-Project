@@ -8,6 +8,7 @@ namespace Assets._Project.Develop.Runtime.UI.Core
     {
         None,
         Expand,
+        Fade
     }
 
 }

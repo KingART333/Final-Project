@@ -1,15 +1,13 @@
-﻿using Assets._Project.Develop.Runtime.Gameplay.Common;
-using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore.Systems;
-using Assets._Project.Develop.Runtime.Gameplay.Features.MovementFeature;
-using Assets._Project.Develop.Runtime.Utilities.Reactive;
+﻿using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore.Systems;
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
 {
     public partial class Entity : IDisposable
     {
+        public event Action<Entity> Initialized;
+
         private readonly Dictionary<Type, IEntityComponent> _components = new();
 
         private readonly List<IEntitySystem> _systems = new();
@@ -20,7 +18,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
 
         private bool _isInit;
 
-        public bool IsInit => _isInit; 
+        public bool IsInit => _isInit;
 
         public void Initialize()
         {
@@ -28,6 +26,8 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
                 initializable.OnInit(this);
 
             _isInit = true;
+
+            Initialized?.Invoke(this);
         }
 
         public void OnUpdate(float deltaTime)

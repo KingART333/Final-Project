@@ -1,6 +1,7 @@
 ﻿using Assets._Project.Develop.Runtime.Gameplay.Features.InputFeature;
 using Assets._Project.Develop.Runtime.Gameplay.Infrastructure;
 using Assets._Project.Develop.Runtime.Meta.Features.LevelsProgression;
+using Assets._Project.Develop.Runtime.UI.Gameplay;
 using Assets._Project.Develop.Runtime.Utilities.CoroutinesManagement;
 using Assets._Project.Develop.Runtime.Utilities.DataManagement.DataProviders;
 using Assets._Project.Develop.Runtime.Utilities.SceneManagement;
@@ -19,22 +20,23 @@ namespace Assets._Project.Develop.Runtime.Gameplay.States
         private readonly LevelsProgressionService _levelsProgressionService;
         private readonly GameplayInputArgs _gameplayInputArgs;
         private readonly PlayerDataProvider _playerDataProvider;
-        private readonly SceneSwitcherService _sceneSwitcherService;
         private readonly ICoroutinesPerformer _coroutinesPerformer;
+
+        private readonly GameplayPopupService _popupService;
 
         public WinState(
             IInputService inputService,
-            LevelsProgressionService levelsProgressionService, 
-            GameplayInputArgs gameplayInputArgs, 
-            PlayerDataProvider playerDataProvider, 
-            SceneSwitcherService sceneSwitcherService, 
-            ICoroutinesPerformer coroutinesPerformer) : base(inputService)
+            LevelsProgressionService levelsProgressionService,
+            GameplayInputArgs gameplayInputArgs,
+            PlayerDataProvider playerDataProvider,
+            ICoroutinesPerformer coroutinesPerformer,
+            GameplayPopupService gameplayPopupService) : base(inputService)
         {
             _levelsProgressionService = levelsProgressionService;
             _gameplayInputArgs = gameplayInputArgs;
             _playerDataProvider = playerDataProvider;
-            _sceneSwitcherService = sceneSwitcherService;
             _coroutinesPerformer = coroutinesPerformer;
+            _popupService = gameplayPopupService;
         }
 
         public override void Enter()
@@ -46,14 +48,13 @@ namespace Assets._Project.Develop.Runtime.Gameplay.States
             _levelsProgressionService.AddLevelToCompleted(_gameplayInputArgs.LevelNumber);
 
             _coroutinesPerformer.StartPerform(_playerDataProvider.SaveAsync());
+
+            _popupService.OpenWinPopup();
         }
 
         public void Update(float deltaTime)
         {
-            if (Input.GetKeyUp(KeyCode.Q))
-            {
-                _coroutinesPerformer.StartPerform(_sceneSwitcherService.ProcessSwitchTo(Scenes.MainMenu));
-            }
+            
         }
     }
 }

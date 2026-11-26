@@ -16,7 +16,12 @@ namespace Assets._Project.Develop.Runtime.UI.Core
             {ViewIDs.MainMenuScreen, "UI/MainMenu/MainMenuScreenView"},
             {ViewIDs.TestPopup, "UI/TestPopup"},
             {ViewIDs.LevelTile, "UI/LevelsMenuPopup/LevelTile"},
-            {ViewIDs.LevelsMenuPopup, "UI/LevelsMenuPopup/LevelsMenuPopup"}
+            {ViewIDs.LevelsMenuPopup, "UI/LevelsMenuPopup/LevelsMenuPopup"},
+            {ViewIDs.GameplayScreen, "UI/Gameplay/GameplayScreenView"},
+            {ViewIDs.WinPopup, "UI/Gameplay/ResultsPopup/WinPopup"},
+            {ViewIDs.DefeatPopup, "UI/Gameplay/ResultsPopup/DefeatPopup"},
+            {ViewIDs.SimpleHealthBar, "UI/Gameplay/HealthBars/SimpleHealthBar" },
+            {ViewIDs.MainHeroHealthBar, "UI/Gameplay/HealthBars/HeroHealthBar" },
         };
 
         public ViewsFactory(ResourcesAssetsLoader resourcesAssetsLoader)
@@ -31,7 +36,8 @@ namespace Assets._Project.Develop.Runtime.UI.Core
 
             GameObject prefab = _resourcesAssetsLoader.Load<GameObject>(resourcePath);
             GameObject instance = Object.Instantiate(prefab, parent);
-            TView view = instance.GetComponent<TView>();
+            //TView view = instance.GetComponent<TView>();
+            TView view = instance.GetComponentInChildren<TView>();
 
             if (view == null)
                 throw new InvalidOperationException($"Not found {typeof(TView)} component on view instance");

@@ -13,6 +13,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.ContactTakeDamage
         private Entity _entity;
         private Buffer<Entity> _contacts;
         private ReactiveVariable<float> _damage;
+        private ReactiveVariable<bool> _isDead; ////
 
         private List<Entity> _processedEntities;
 
@@ -21,12 +22,16 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.ContactTakeDamage
             _entity = entity;
             _contacts = entity.ContactEntitiesBuffer;
             _damage = entity.BodyContactDamage;
+            _isDead = entity.IsDead; ////
 
             _processedEntities = new List<Entity>(_contacts.Items.Length);
         }
 
         public void OnUpdate(float deltaTime)
         {
+            if (_isDead.Value) ////
+                return;        ////
+
             for (int i = 0; i < _contacts.Count; i++)
             {
                 Entity contactEntity = _contacts.Items[i];
