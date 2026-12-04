@@ -24,13 +24,14 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore.Mono
             _collidersRegistryService = collidersRegistryService;
         }
 
-        public MonoEntity Create(Entity entity, Vector3 position, string path)
+        public MonoEntity Create(Entity entity, Vector3 position, Quaternion rotation, string path)
         {
             MonoEntity prefab = _resources.Load<MonoEntity>(path);
 
-            MonoEntity viewInstance = Object.Instantiate(prefab, position, Quaternion.identity, null);
+            MonoEntity viewInstance = Object.Instantiate(prefab, position, rotation, null);
 
             viewInstance.Initialize(_collidersRegistryService);
+
 
             viewInstance.Link(entity);
 
@@ -38,6 +39,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore.Mono
 
             return viewInstance;
         }
+
         public void Initialize()
         {
             _entitiesLifeContext.Released += OnEntityReleased;

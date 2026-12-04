@@ -40,7 +40,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
         {
             Entity entity = CreateEmpty();
 
-            _monoEntitiesFactory.Create(entity, position, "Entities/Hero");
+            _monoEntitiesFactory.Create(entity, position, Quaternion.identity, "Entities/Hero");
 
             entity
                 .AddMoveDirection()
@@ -128,7 +128,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
         {
             Entity entity = CreateEmpty();
 
-            _monoEntitiesFactory.Create(entity, position, "Entities/Ghost");
+            _monoEntitiesFactory.Create(entity, position, Quaternion.identity,"Entities/Ghost");
 
             entity
                 .AddMoveDirection()
@@ -192,7 +192,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
         {
             Entity entity = CreateEmpty();
 
-            _monoEntitiesFactory.Create(entity, position, config.PrefabPath);
+            _monoEntitiesFactory.Create(entity, position, Quaternion.identity, config.PrefabPath);
 
             entity
                 .AddMoveDirection()
@@ -254,7 +254,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
         {
             Entity entity = CreateEmpty();
 
-            _monoEntitiesFactory.Create(entity, position, "Entities/Building");
+            _monoEntitiesFactory.Create(entity, position, Quaternion.Euler(0f, -90f, 0f), "Entities/Castle");
 
             entity
                 .AddMaxHealth(new ReactiveVariable<float>(health))
@@ -284,7 +284,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
         {
             Entity entity = CreateEmpty();
 
-            _monoEntitiesFactory.Create(entity, position, "Entities/Projectile");
+            _monoEntitiesFactory.Create(entity, position, Quaternion.identity, "Entities/Projectile");
 
             entity
                 .AddMoveDirection(new ReactiveVariable<Vector3>(direction))
@@ -342,7 +342,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
         {
             Entity entity = CreateEmpty();
 
-            _monoEntitiesFactory.Create(entity, position, "Entities/ContactTrigger");
+            _monoEntitiesFactory.Create(entity, position, Quaternion.identity, "Entities/ContactTrigger");
 
             entity
                 .AddContactsDetectingMask(Layers.CharactersMask)
@@ -362,7 +362,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
         {
             Entity entity = CreateEmpty();
 
-            _monoEntitiesFactory.Create(entity, position, config.PrefabPath);
+            _monoEntitiesFactory.Create(entity, position, Quaternion.identity, config.PrefabPath);
 
             entity
                 .AddIsDead()
