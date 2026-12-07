@@ -13,6 +13,8 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.Mines
         private readonly CollidersRegistryService _collidersRegistryService;
         private readonly ExplosionService _explosionService;
 
+        private MineView _mineView;
+
         private ReactiveVariable<float> _triggerRadius;
         private ReactiveVariable<float> _explosionRadius;
         private ReactiveVariable<float> _explosionDamage;
@@ -40,6 +42,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.Mines
             _mask = entity.ContactsDetectingMask;
 
             _transform = entity.Transform;
+            _mineView = _transform.GetComponent<MineView>();
         }
 
         public void OnUpdate(float deltaTime)
@@ -60,6 +63,8 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.Mines
 
                 if (IsAliveEnemy(contactEntity) == false)
                     continue;
+
+                _mineView.PlayExplosion();
 
                 _explosionService.Explode(
                     _transform.position,

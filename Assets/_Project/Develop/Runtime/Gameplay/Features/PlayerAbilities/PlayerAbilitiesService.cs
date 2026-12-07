@@ -1,4 +1,5 @@
-﻿using Assets._Project.Develop.Runtime.Configs.Gameplay;
+﻿
+using Assets._Project.Develop.Runtime.Configs.Gameplay;
 using Assets._Project.Develop.Runtime.Gameplay.EntitiesCore;
 using Assets._Project.Develop.Runtime.Gameplay.Features.Explosions;
 using Assets._Project.Develop.Runtime.Gameplay.Features.TeamsFeature;
@@ -17,6 +18,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.PlayerAbilities
 
         private readonly PlayerExplosionConfig _explosionConfig;
         private readonly MineConfig _mineConfig;
+        private readonly HitEffectConfig _hitEffectConfig;
 
         public PlayerAbilitiesService(DIContainer container)
         {
@@ -24,14 +26,31 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.PlayerAbilities
             _entitiesFactory = container.Resolve<EntitiesFactory>();
             _walletService = container.Resolve<WalletService>();
 
-            ConfigsProviderService configsProviderService = container.Resolve<ConfigsProviderService>();
+            ConfigsProviderService configsProviderService =
+                container.Resolve<ConfigsProviderService>();
 
-            _explosionConfig = configsProviderService.GetConfig<PlayerExplosionConfig>();
-            _mineConfig = configsProviderService.GetConfig<MineConfig>();
+            _explosionConfig =
+                configsProviderService.GetConfig<PlayerExplosionConfig>();
+
+            _mineConfig =
+                configsProviderService.GetConfig<MineConfig>();
+
+            _hitEffectConfig =
+                configsProviderService.GetConfig<HitEffectConfig>();
         }
 
         public void Explode(Vector3 position)
         {
+            if (_hitEffectConfig.HitPrefab != null)
+            {
+                GameObject effect = Object.Instantiate(
+                    _hitEffectConfig.HitPrefab,
+                    position,
+                    Quaternion.identity);
+
+                Object.Destroy(effect, 3f);
+            }
+
             int hitCount = _explosionService.Explode(
                 position,
                 _explosionConfig.Radius,
@@ -43,13 +62,17 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.PlayerAbilities
 
         public bool TryPlaceMine(Vector3 position)
         {
-            if (_walletService.Enough(CurrencyTypes.Gold, _mineConfig.GoldPrice) == false)
+            if (_walletService.Enough(
+                CurrencyTypes.Gold,
+                _mineConfig.GoldPrice) == false)
             {
                 Debug.Log("Not enough gold for a mine");
                 return false;
             }
 
-            _walletService.Spend(CurrencyTypes.Gold, _mineConfig.GoldPrice);
+            _walletService.Spend(
+                CurrencyTypes.Gold,
+                _mineConfig.GoldPrice);
 
             _entitiesFactory.CreateMine(position, _mineConfig);
 

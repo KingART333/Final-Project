@@ -1,8 +1,8 @@
+using Assets._Project.Develop.Runtime.Configs.Gameplay;
 using Assets._Project.Develop.Runtime.Configs.Gameplay.Entities;
 using Assets._Project.Develop.Runtime.Configs.Gameplay.Levels;
 using Assets._Project.Develop.Runtime.Configs.Meta.Wallet;
 using Assets._Project.Develop.Runtime.Utilities.AssetsManagement;
-using Assets._Project.Develop.Runtime.Configs.Gameplay;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -23,6 +23,8 @@ namespace Assets._Project.Develop.Runtime.Utilities.ConfigsManagement
 
             { typeof(PlayerExplosionConfig), "Configs/Gameplay/PlayerExplosionConfig" },
             { typeof(MineConfig), "Configs/Gameplay/MineConfig" },
+
+            { typeof(HitEffectConfig), "Configs/Gameplay/HitEffectConfig" },
         };
 
         public ResourcesConfigsLoader(ResourcesAssetsLoader resources)

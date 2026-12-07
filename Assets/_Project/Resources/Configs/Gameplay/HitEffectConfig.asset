@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d2a4398eb203940bb44b2b9613b193, type: 3}
+  m_Name: HitEffectConfig
+  m_EditorClassIdentifier: 
+  <HitPrefab>k__BackingField: {fileID: 8290822085363106446, guid: 2a51b856e209ac54fb132d91b059b3e8,
+    type: 3}
