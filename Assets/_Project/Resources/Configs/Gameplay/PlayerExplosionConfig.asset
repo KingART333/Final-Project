@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edf7725c730b92f4a913d70ab34011e0, type: 3}
   m_Name: PlayerExplosionConfig
   m_EditorClassIdentifier: 
-  _radius: 5
+  _radius: 1
   _damage: 50

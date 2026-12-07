@@ -192,7 +192,6 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
         {
             Entity entity = CreateEmpty();
 
-            _monoEntitiesFactory.Create(entity, position, Quaternion.identity, config.PrefabPath);
 
             entity
                 .AddMoveDirection()
@@ -245,6 +244,8 @@ namespace Assets._Project.Develop.Runtime.Gameplay.EntitiesCore
                   .AddSystem(new DisableCollidersOnDeathSystem())
                   .AddSystem(new DeathProcessTimerSystem())
                   .AddSystem(new SelfReleaseSystem(_entitiesLifeContext));
+
+            _monoEntitiesFactory.Create(entity, position, Quaternion.identity, config.PrefabPath);
 
             return entity;
         }

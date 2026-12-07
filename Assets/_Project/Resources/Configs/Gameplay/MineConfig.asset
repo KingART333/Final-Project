@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MineConfig
   m_EditorClassIdentifier: 
   _goldPrice: 10
-  _triggerRadius: 3
-  _explosionRadius: 5
+  _triggerRadius: 1
+  _explosionRadius: 3
   _explosionDamage: 100
   _prefabPath: Entities/Mine
