@@ -74,7 +74,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.PlayerAbilities
                 CurrencyTypes.Gold,
                 _mineConfig.GoldPrice);
 
-            _entitiesFactory.CreateMine(position, _mineConfig);
+            _entitiesFactory.CreateMine(position + Vector3.up * 0.2f, _mineConfig);
 
             Debug.Log($"Mine placed at {position}");
 

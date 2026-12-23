@@ -25,7 +25,11 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Features.EnemyExplosion
                 return;
 
             Vector3 enemyPosition = _entity.Rigidbody.transform.position;
-            Vector3 targetPosition = target.Transform.position;
+            Collider targetCollider = target.Transform.GetComponentInChildren<Collider>();
+
+            Vector3 targetPosition = targetCollider != null
+                ? targetCollider.ClosestPoint(enemyPosition)
+                : target.Transform.position;
 
             Vector3 offset = targetPosition - enemyPosition;
             offset.y = 0f;

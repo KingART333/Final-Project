@@ -5,6 +5,7 @@ using Assets._Project.Develop.Runtime.Gameplay.States;
 using Assets._Project.Develop.Runtime.Infrastructure;
 using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using Assets._Project.Develop.Runtime.Meta.Features.Wallet;
+using Assets._Project.Develop.Runtime.UI.Gameplay;
 using Assets._Project.Develop.Runtime.Utilities.CoroutinesManagement;
 using Assets._Project.Develop.Runtime.Utilities.SceneManagement;
 using System;
@@ -23,6 +24,8 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
         private GameplayStatesContext _gameplayStatesContext;
         private EntitiesLifeContext _entitiesLifeContext;
         private AIBrainsContext _brainsContext;
+
+        private GameplayHUDPresenter _hud;
 
         public override void ProcessRegistrations(DIContainer container, IInputSceneArgs sceneArgs = null)
         {
@@ -52,6 +55,9 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
 
             _container.Resolve<BuildingFactory>().Create(Vector3.zero);
 
+            _hud = new GameplayHUDPresenter(_container, _inputArgs.LevelNumber);
+            _hud.Initialize();
+
             yield break;
         }
 
@@ -77,5 +83,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
             }
 
         }
+
+        private void OnDestroy() => _hud?.Dispose();
     }
 }

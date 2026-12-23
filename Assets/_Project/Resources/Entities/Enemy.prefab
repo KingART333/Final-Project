@@ -356,6 +356,21 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3364876759584642960, guid: 041d09c20add2494d86a538946341870,
         type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364876759584642960, guid: 041d09c20add2494d86a538946341870,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364876759584642960, guid: 041d09c20add2494d86a538946341870,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364876759584642960, guid: 041d09c20add2494d86a538946341870,
+        type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -403,6 +418,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364876759584642960, guid: 041d09c20add2494d86a538946341870,
+        type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4881513668296918130, guid: 041d09c20add2494d86a538946341870,
         type: 3}
@@ -547,9 +567,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2.5
+  m_Height: 3.512881
   m_Direction: 1
-  m_Center: {x: 0, y: 1.2, z: 0}
+  m_Center: {x: 0, y: 1.4564406, z: 0}
 --- !u!4 &6869621036980186613 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 638350531247919277, guid: 041d09c20add2494d86a538946341870,
