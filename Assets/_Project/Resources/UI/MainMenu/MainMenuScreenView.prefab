@@ -171,7 +171,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 520, y: 150}
+  m_SizeDelta: {x: 300, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5930605912605736586
 CanvasRenderer:
@@ -201,7 +201,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 6a63ef398306547be8cad5f83b8994a3, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -328,10 +328,62 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2621945389343120120}
     m_Modifications:
+    - target: {fileID: 3163417912649624363, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: c5dd0ba5be51a4e61b0b05282a3b93f0,
+        type: 3}
+    - target: {fileID: 5057575600572274409, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5057575600572274409, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: b43181d58752e46b48702ff5bab91825,
+        type: 3}
+    - target: {fileID: 5057575600572274409, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5057575600572274409, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5057575600572274409, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6575851506447628714, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 87
+      objectReference: {fileID: 0}
+    - target: {fileID: 6575851506447628714, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7620095006708937712, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
         type: 3}
       propertyPath: m_Name
       value: LossesView
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991208787839491566, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 97
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991208787839491566, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9136180145721444683, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
         type: 3}
@@ -464,10 +516,67 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2621945389343120120}
     m_Modifications:
+    - target: {fileID: 3163417912649624363, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: eea982e0f9d4c4de0a5c67c1fca59577,
+        type: 3}
+    - target: {fileID: 5057575600572274409, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_Type
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5057575600572274409, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 7dda31c660b514eb39d4c127048115d3,
+        type: 3}
+    - target: {fileID: 5057575600572274409, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5057575600572274409, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5057575600572274409, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5413959796514620775, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6575851506447628714, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 89
+      objectReference: {fileID: 0}
+    - target: {fileID: 6575851506447628714, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7620095006708937712, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
         type: 3}
       propertyPath: m_Name
       value: WinsView
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991208787839491566, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 99
+      objectReference: {fileID: 0}
+    - target: {fileID: 8991208787839491566, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9136180145721444683, guid: 0e8cf696b9c03384c9b8fc23d5a109b1,
         type: 3}

@@ -73,7 +73,7 @@ namespace Assets._Project.Develop.Runtime.UI.Gameplay
 
         private void UpdateGold(int value)
         {
-            _view.Gold.text = $"Gold: {value}";
+            _view.Gold.text = $"{value}";
             _view.Gold.color = value >= _minePrice ? Color.white : Color.red;
         }
 
@@ -82,7 +82,7 @@ namespace Assets._Project.Develop.Runtime.UI.Gameplay
             int number = _stages.CurrentStageNumber.Value;
             bool isFighting = number > 0 && _stages.CurrentStageResult.Value != StageResults.Completed;
 
-            _view.Wave.text = $"Wave {number} / {_stages.StagesCount}";
+            _view.Wave.text = $"{number}/{_stages.StagesCount}";
             _view.Hint.text = isFighting ? "Click, to blow enemies" : "Click, to place mines";
             _view.Hint.text = isFighting? "Click to blow up enemies" : $"Click to place a mine ({_minePrice} gold)";
         }
